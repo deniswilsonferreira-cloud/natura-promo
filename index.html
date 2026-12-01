@@ -243,18 +243,40 @@
 
         <div class="rankings">
           <div class="rank-card">
-            <h3>🔥 Maior % OFF</h3>
-            <div class="table-wrap" id="tablePct"></div>
+            <h3>🔥💰 Ofertas em um bloco — Maior % OFF + Maior R$ economizado</h3>
+            <div class="table-wrap" id="tableBest"></div>
             <div class="actions">
-              <button class="btn sm" type="button" data-download="maior-percentual-off.json" data-source="rankPct">Baixar JSON</button>
+              <button class="btn sm" type="button" data-download="maior-percentual-off.json" data-source="rankPct">Baixar % off</button>
+              <button class="btn sm" type="button" data-download="maior-valor-economizado.json" data-source="rankVal">Baixar R$</button>
+              <button class="btn sm" type="button" data-download="ofertas-unico-bloco.json" data-source="rankBest">Baixar bloco único</button>
             </div>
           </div>
+        </div>
+
+        <div class="divider"></div>
+        <h3 class="section-title">💗 Ofertas Femininas — separadas</h3>
+        <div class="rankings">
           <div class="rank-card">
-            <h3>💰 Maior R$ economizado</h3>
-            <div class="table-wrap" id="tableVal"></div>
-            <div class="actions">
-              <button class="btn sm" type="button" data-download="maior-valor-economizado.json" data-source="rankVal">Baixar JSON</button>
-            </div>
+            <h3>🔥💰 Feminino em um bloco</h3>
+            <div class="table-wrap" id="tableBestFem"></div>
+          </div>
+        </div>
+
+        <div class="divider"></div>
+        <h3 class="section-title">🔵 Ofertas Masculinas — separadas</h3>
+        <div class="rankings">
+          <div class="rank-card">
+            <h3>🔥💰 Masculino em um bloco</h3>
+            <div class="table-wrap" id="tableBestMasc"></div>
+          </div>
+        </div>
+
+        <div class="divider"></div>
+        <h3 class="section-title">🟡 Outras/Unissex/Verificar — separadas</h3>
+        <div class="rankings">
+          <div class="rank-card">
+            <h3>🔥💰 Outras em um bloco</h3>
+            <div class="table-wrap" id="tableBestOutros"></div>
           </div>
         </div>
 
@@ -262,27 +284,23 @@
 
         <div class="grid2">
           <div>
-            <h3 class="section-title">🔥 Mensagens — maior % off</h3>
+            <h3 class="section-title">🔥💰 Mensagens em um bloco só</h3>
             <div class="actions" style="margin-top:0">
-              <button class="btn sm" type="button" data-download="messages-maior-percentual-off.txt" data-source="msgsPct">Baixar .txt</button>
-              <button class="btn sm" type="button" data-download="wa-links-maior-percentual-off.txt" data-source="waPct">Baixar wa.me</button>
+              <button class="btn sm" type="button" data-download="messages-unico-bloco.txt" data-source="msgsBest">Baixar .txt</button>
+              <button class="btn sm" type="button" data-download="wa-links-unico-bloco.txt" data-source="waBest">Baixar wa.me</button>
             </div>
-            <div id="msgsPct"></div>
+            <div id="msgsBest"></div>
           </div>
           <div>
-            <h3 class="section-title">💰 Mensagens — maior R$ economizado</h3>
-            <div class="actions" style="margin-top:0">
-              <button class="btn sm" type="button" data-download="messages-maior-valor-economizado.txt" data-source="msgsVal">Baixar .txt</button>
-              <button class="btn sm" type="button" data-download="wa-links-maior-valor-economizado.txt" data-source="waVal">Baixar wa.me</button>
-            </div>
-            <div id="msgsVal"></div>
+            <h3 class="section-title">Ordenadas por maior % off + R$ economizado</h3>
+            <p class="muted">Mesma estrutura; inclui <strong>Desconto % off</strong> + <strong>Você economiza</strong>. Nada é enviado.</p>
+            <div id="msgsBestInfo"></div>
           </div>
         </div>
 
         <details style="margin-top:1rem">
           <summary class="muted" style="cursor:pointer">Ver links <code>wa.me</code> (não enviados)</summary>
-          <h4 class="section-title">Maior % off</h4><pre class="wa-pre" id="waPct"></pre>
-          <h4 class="section-title">Maior R$ economizado</h4><pre class="wa-pre" id="waVal"></pre>
+          <h4 class="section-title">Bloco único</h4><pre class="wa-pre" id="waBest"></pre>
         </details>
       </section>
     </main>
@@ -303,10 +321,13 @@
      Cupom APROVADO não verificado para estes itens; validade/estoque = verificar.
      Igual em promos.real.csv. */
   const REAL_CSV =
-`produto;preco_antigo;preco_atual;link;validade;estoque;fonte
-Deo Colônia Masculino Kaiak Vital 100 ml;189,90;151,92;https://www.natura.com.br/p/desodorante-colonia-kaiak-vital-masculino-100-ml/NATBRA-108406;;verificar;natura.com.br NATBRA-108406 Oferta Relâmpago -20%
-Deo Colônia Masculino Kaiak Extremo 100 ml;189,90;124,95;https://www.natura.com.br/p/kaiak-extremo-desodorante-colonia-masculino-100-ml/NATBRA-115668;;verificar;natura.com.br NATBRA-115668 -34%
-Kit Refis Desodorante Spray Corporal Kaiak Masculino 2 un de 100 ml;89,80;44,90;https://www.natura.com.br/p/kit-refis-desodorante-spray-corporal-kaiak-masculino-2-un-de-100-ml/NATBRA-278980;;verificar;natura.com.br NATBRA-278980 -50%`;
+`produto;preco_antigo;preco_atual;link;validade;estoque;publico;fonte
+Deo Colônia Masculino Kaiak Vital 100 ml;189,90;151,92;https://www.natura.com.br/p/desodorante-colonia-kaiak-vital-masculino-100-ml/NATBRA-108406;;verificar;masculino;natura.com.br NATBRA-108406 Oferta Relâmpago -20%
+Deo Colônia Masculino Kaiak Extremo 100 ml;189,90;124,95;https://www.natura.com.br/p/kaiak-extremo-desodorante-colonia-masculino-100-ml/NATBRA-115668;;verificar;masculino;natura.com.br NATBRA-115668 -34%
+Kit Refis Desodorante Spray Corporal Kaiak Masculino 2 un de 100 ml;89,80;44,90;https://www.natura.com.br/p/kit-refis-desodorante-spray-corporal-kaiak-masculino-2-un-de-100-ml/NATBRA-278980;;verificar;masculino;natura.com.br NATBRA-278980 -50%
+Kaiak Oceano Feminino 25 ml;65,70;39,42;https://www.natura.com.br/p/desodorante-colonia-kaiak-oceano-feminino-miniatura-25-ml/NATBRA-194223;;verificar;feminino;natura.com.br NATBRA-194223 -40%
+Presente Dia dos Namorados Natura Kaiak Aventura Feminino;282,80;179,90;https://www.natura.com.br/p/presente-dia-dos-namorados-natura-kaiak-aventura/NATBRA-242220;;verificar;feminino;natura.com.br NATBRA-242220 -36%
+Deo Colônia Feminino Kaiak Vital 100 ml;189,90;94,95;https://www.natura.com.br/p/kaiak-aero-desodorante-colonia-feminino/NATBRA-108411;;verificar;feminino;natura.com.br NATBRA-108411 -50% (verificar produto no carrinho)`;
 
   const FIELD_ALIASES = {
     produto: ["produto","product","nome","name","titulo","title"],
@@ -314,7 +335,8 @@ Kit Refis Desodorante Spray Corporal Kaiak Masculino 2 un de 100 ml;89,80;44,90;
     preco_atual: ["preco_atual","precoatual","por","preco_por","new_price","preco","price","preco_promocional","sale_price"],
     link: ["link","url","product_url","link_produto","href"],
     validade: ["validade","valid_until","expires","data_fim","prazo"],
-    estoque: ["estoque","stock","in_stock","disponivel","available"]
+    estoque: ["estoque","stock","in_stock","disponivel","available"],
+    publico: ["publico","público","publico_alvo","publico-alvo","genero","gênero","gender","audience","segmento","linha","categoria_publico"]
   };
 
   /* ---------------- utils ---------------- */
@@ -360,6 +382,14 @@ Kit Refis Desodorante Spray Corporal Kaiak Masculino 2 un de 100 ml;89,80;44,90;
     }
     return "";
   }
+  function normalizePublico(v){
+    const s=String(v||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+    if(/femin|mulher|woman|female|dama|\bf\b|kit kaiak feminino/.test(s)) return "feminino";
+    if(/mascul|homem|\bman\b|male|\bm\b|kaiak masculino/.test(s)) return "masculino";
+    if(/unissex|unisex|todos|neutro/.test(s)) return "unissex";
+    if(/infantil|kids|baby|mamae|mamãe|bebe|bebê/.test(s)) return "infantil";
+    return "verificar";
+  }
   function normalizeProduct(p){
     return {
       produto:String(pick(p,FIELD_ALIASES.produto)).trim(),
@@ -368,6 +398,7 @@ Kit Refis Desodorante Spray Corporal Kaiak Masculino 2 un de 100 ml;89,80;44,90;
       link:String(pick(p,FIELD_ALIASES.link)).trim(),
       validade:String(pick(p,FIELD_ALIASES.validade)).trim(),
       estoque:String(pick(p,FIELD_ALIASES.estoque)).trim(),
+      publico:normalizePublico(pick(p,FIELD_ALIASES.publico)||pick(p,FIELD_ALIASES.produto)),
       fonte:String(p.fonte||p.source||"").trim()
     };
   }
@@ -382,9 +413,34 @@ Kit Refis Desodorante Spray Corporal Kaiak Masculino 2 un de 100 ml;89,80;44,90;
   }
   function rank(products){
     const promos=products.map(computePromo).filter(p=>p.isPromo);
-    const porPercentual=[...promos].sort((a,b)=>(b.pct_off-a.pct_off)||(b.economizado-a.economizado));
-    const porValor=[...promos].sort((a,b)=>(b.economizado-a.economizado)||(b.pct_off-a.pct_off));
-    return {promos,porPercentual,porValor};
+    const sortPct=(a,b)=>(b.pct_off-a.pct_off)||(b.economizado-a.economizado);
+    const sortVal=(a,b)=>(b.economizado-a.economizado)||(b.pct_off-a.pct_off);
+    const porPercentual=[...promos].sort(sortPct);
+    const porValor=[...promos].sort(sortVal);
+    const group=n=>promos.filter(p=>(p.publico||"verificar")===n);
+    const feminino=group("feminino"),masculino=group("masculino"),outros=promos.filter(p=>!["feminino","masculino"].includes(p.publico||"verificar"));
+    return {promos,porPercentual,porValor,
+      porPercentualFeminino:[...feminino].sort(sortPct),porValorFeminino:[...feminino].sort(sortVal),
+      porPercentualMasculino:[...masculino].sort(sortPct),porValorMasculino:[...masculino].sort(sortVal),
+      porPercentualOutros:[...outros].sort(sortPct),porValorOutros:[...outros].sort(sortVal),
+      feminino,masculino,outros,
+      mergedBest:mergeBest(porPercentual,porValor),
+      mergedBestFeminino:mergeBest([...feminino].sort(sortPct),[...feminino].sort(sortVal)),
+      mergedBestMasculino:mergeBest([...masculino].sort(sortPct),[...masculino].sort(sortVal)),
+      mergedBestOutros:mergeBest([...outros].sort(sortPct),[...outros].sort(sortVal))};
+  }
+  function mergeBest(porPercentual,porValor){
+    const map=new Map();
+    const key=p=>[(p.link||"").replace(/\/$/,""),p.produto,p.preco_antigo,p.preco_atual].join("|").toLowerCase();
+    for(const p of [...porPercentual,...porValor]){
+      const k=key(p); if(!map.has(k)) map.set(k,{...p,motivos:[]});
+      const item=map.get(k); item.motivos.push("Maior % off");
+    }
+    const pctSet=new Set(porPercentual.map(key)),valSet=new Set(porValor.map(key));
+    for(const [k,item] of map){
+      item.motivos=[]; if(pctSet.has(k)) item.motivos.push("Maior % off"); if(valSet.has(k)) item.motivos.push("Maior R$ economizado");
+    }
+    return [...map.values()];
   }
   function readInput(text){
     const trimmed=text.trim(); if(!trimmed) return [];
@@ -490,17 +546,18 @@ Kit Refis Desodorante Spray Corporal Kaiak Masculino 2 un de 100 ml;89,80;44,90;
   }
   function productsToCSV(products){
     const escCSV=v=>{ const s=String(v??""); return /[;"\n\r]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s; };
-    const header=["produto","preco_antigo","preco_atual","link","validade","estoque","fonte"];
+    const header=["produto","preco_antigo","preco_atual","link","validade","estoque","publico","fonte"];
     return [header.join(";"),...products.map(p=>[
       p.produto,Number.isFinite(p.preco_antigo)?String(p.preco_antigo).replace(".",","):"",
       Number.isFinite(p.preco_atual)?String(p.preco_atual).replace(".",","):"",
-      p.link,p.validade,p.estoque,p.fonte||"scanNatura"
+      p.link,p.validade,p.estoque,p.publico||"verificar",p.fonte||"scanNatura"
     ].map(escCSV).join(";"))].join("\n");
   }
 
   function buildMessage(p,{coupon,storeUrl}){
     return ["🛍️ Promoção encontrada!","",
-      `- Produto: ${p.produto}`,`- De: R$ ${fmtBRL(p.preco_antigo)}`,`- Por: R$ ${fmtBRL(p.preco_atual)}`,"",
+      `- Produto: ${p.produto}`,`- De: R$ ${fmtBRL(p.preco_antigo)}`,`- Por: R$ ${fmtBRL(p.preco_atual)}`,
+      `- Desconto: ${pct(p.pct_off)}% off`,`- Você economiza: R$ ${fmtBRL(p.economizado)}`,"",
       `Apenas o cupom ${coupon}`].filter(Boolean).join("\n");
   }
   function waLink(text){ return `https://wa.me/?text=${encodeURIComponent(text)}`; }
@@ -517,11 +574,12 @@ Kit Refis Desodorante Spray Corporal Kaiak Masculino 2 un de 100 ml;89,80;44,90;
       <td class="num save">${pct(p.pct_off)}%</td>
       <td>${p.validade?esc(p.validade):'<span class="muted">verificar</span>'}</td>
       <td>${p.estoque?esc(p.estoque):'<span class="muted">verificar</span>'}</td>
+      <td><span class="pill">${esc(p.publico||'verificar')}</span></td>
       <td>${p.link?`<a href="${esc(p.link)}" target="_blank" rel="noopener noreferrer">link</a>`:'<span class="muted">—</span>'}</td>
     </tr>`).join("");
     return `<table><thead><tr>
       <th>#</th><th>Produto</th><th class="num">De</th><th class="num">Por</th>
-      <th class="num">Economiza</th><th class="num">% off</th><th>Validade</th><th>Estoque</th><th>Link</th>
+      <th class="num">Economiza</th><th class="num">% off</th><th>Validade</th><th>Estoque</th><th>Público</th><th>Link</th>
     </tr></thead><tbody>${rows}</tbody></table>`;
   }
   function msgBlocks(items,{coupon,storeUrl}){
@@ -568,28 +626,27 @@ Kit Refis Desodorante Spray Corporal Kaiak Masculino 2 un de 100 ml;89,80;44,90;
     try{ products=readInput(document.getElementById("input").value); }
     catch(e){ setStatus("Erro ao ler dados: "+e.message,"err"); return; }
 
-    const {promos,porPercentual,porValor}=rank(products);
-    const msgItemsPct=porPercentual.filter(p=>p.hasMinForMessage);
-    const msgItemsVal=[...msgItemsPct].sort((a,b)=>(b.economizado-a.economizado)||(b.pct_off-a.pct_off));
+    const {promos,porPercentual,porValor,porPercentualFeminino,porValorFeminino,porPercentualMasculino,porValorMasculino,porPercentualOutros,porValorOutros,mergedBest,mergedBestFeminino,mergedBestMasculino,mergedBestOutros}=rank(products);
+    const msgItemsBest=mergedBest.filter(p=>p.hasMinForMessage);
 
-    document.getElementById("tablePct").innerHTML=table(porPercentual);
-    document.getElementById("tableVal").innerHTML=table(porValor);
+    document.getElementById("tableBest").innerHTML=table(mergedBest);
+    document.getElementById("tableBestFem").innerHTML=table(mergedBestFeminino);
+    document.getElementById("tableBestMasc").innerHTML=table(mergedBestMasculino);
+    document.getElementById("tableBestOutros").innerHTML=table(mergedBestOutros);
 
     generated.rankPct=JSON.stringify(porPercentual,null,2);
     generated.rankVal=JSON.stringify(porValor,null,2);
-    generated.msgsPct=msgItemsPct.map(p=>buildMessage(p,{coupon,storeUrl})).map((m,i)=>`#${i+1}\n${m}`).join("\n\n---\n\n");
-    generated.msgsVal=msgItemsVal.map(p=>buildMessage(p,{coupon,storeUrl})).map((m,i)=>`#${i+1}\n${m}`).join("\n\n---\n\n");
-    generated.waPct=msgItemsPct.map(p=>waLink(buildMessage(p,{coupon,storeUrl}))).join("\n");
-    generated.waVal=msgItemsVal.map(p=>waLink(buildMessage(p,{coupon,storeUrl}))).join("\n");
+    generated.rankBest=JSON.stringify(mergedBest,null,2);
+    generated.msgsBest=msgItemsBest.map(p=>buildMessage(p,{coupon,storeUrl})).map((m,i)=>`#${i+1}\n${m}`).join("\n\n---\n\n");
+    generated.waBest=msgItemsBest.map(p=>waLink(buildMessage(p,{coupon,storeUrl}))).join("\n");
 
-    document.getElementById("msgsPct").innerHTML=msgBlocks(msgItemsPct,{coupon,storeUrl});
-    document.getElementById("msgsVal").innerHTML=msgBlocks(msgItemsVal,{coupon,storeUrl});
-    document.getElementById("waPct").textContent=generated.waPct||"—";
-    document.getElementById("waVal").textContent=generated.waVal||"—";
+    document.getElementById("msgsBest").innerHTML=msgBlocks(msgItemsBest,{coupon,storeUrl});
+    document.getElementById("msgsBestInfo").innerHTML=`<p class="muted">${msgItemsBest.length} mensagem(ns) num bloco; cada uma tem <strong>Desconto % off</strong> + <strong>Você economiza</strong>. Nada é enviado.</p>`;
+    document.getElementById("waBest").textContent=generated.waBest||"—";
 
     document.getElementById("summary").textContent=
       `${products.length} item(ns) lido(s) · ${promos.length} promoção(ões) real(is) · ` +
-      `${msgItemsPct.length} mensagem(ns). Nada enviado. Verifique preço/estoque/validade/cupom.`;
+      `${msgItemsBest.length} mensagem(ns) em bloco único. Nada enviado. Verifique preço/estoque/validade/cupom.`;
     document.getElementById("countPill").textContent=`${products.length} item(ns)`;
     document.getElementById("results").hidden=false;
     setStatus("OK. Rankings gerados. NADA foi enviado. Verifique antes de enviar.","ok");
@@ -606,21 +663,29 @@ Kit Refis Desodorante Spray Corporal Kaiak Masculino 2 un de 100 ml;89,80;44,90;
     const btn=document.getElementById("resetReal");
     const storeUrl=(document.getElementById("storeUrl").value||STORE_DEFAULT).trim();
     const input=document.getElementById("input");
-    btn.disabled=true; setStatus("Tentando buscar promoções reais na Natura + internet 24h (melhor-esforço)...");
+    const scanApi=(document.getElementById("scanApiUrl")?.value||window.NATURA_PROMO_SCAN_API||"").trim();
+    btn.disabled=true;
     try{
-      const r=await scanAllReal(storeUrl);
-      if(r.ok&&r.products.length){
-        input.value=productsToCSV(r.products);
-        setStatus(`Busca OK: ${r.products.length} produto(s). last24hVerified=${r.web?.last24hVerified===true}. VERIFIQUE preço/estoque/validade/cupom no carrinho; nada inventado.`,"ok");
+      // SOLUÇÃO PRÁTICA: sem backend/provedor, não mostra erro técnico e não finge varredura.
+      if(!scanApi){
+        input.value=REAL_CSV;
+        setStatus("Sem backend/API, restaurei dados reais em snapshot (Masculino + Feminino + Outras). NÃO é tempo real/24h. Verifique no carrinho. Clique Gerar.","ok");
         generate();
         return;
       }
-      // NÃO inventar; fallback para snapshot real honesto. Não afirmar tempo real nem 24h.
+      setStatus("Backend informado; tentando busca melhor-esforço (robots/Natura/24h não garantido)...");
+      const r=await scanAllReal(storeUrl);
+      if(r.ok&&r.products.length){
+        input.value=productsToCSV(r.products);
+        setStatus(`Busca OK: ${r.products.length} produto(s). last24hVerified=${r.web?.last24hVerified===true}. VERIFIQUE carrinho; nada inventado.`,"ok");
+        generate();
+        return;
+      }
       input.value=REAL_CSV;
-      setStatus(`Busca indisponível (${r.reason}); nada inventado. Restaurei snapshot REAL. NÃO é tempo real nem verificado 24h; verifique antes.`,"err");
+      setStatus("Busca não trouxe produtos permitidos; restaurei snapshot real. NÃO é tempo real/24h. Nada inventado.","ok");
     }catch(e){
       input.value=REAL_CSV;
-      setStatus("Busca falhou ("+e.message+"); nada inventado. Restaurei snapshot REAL. NÃO é tempo real nem verificado 24h.","err");
+      setStatus("Busca falhou; restaurei snapshot real. NÃO é tempo real/24h. Nada inventado.","ok");
     }finally{ btn.disabled=false; }
   });
   document.getElementById("clear").addEventListener("click",()=>{
