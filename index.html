@@ -1,0 +1,497 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="Natura Promo — página local/offline para classificar promoções por maior % off e maior R$ economizado e gerar mensagens. Não varre Natura, não envia WhatsApp.">
+  <title>Sistema de Busca Natura Promo (Não Oficial)</title>
+  <style>
+    :root{
+      --bg:#f6f7fb; --panel:#ffffff; --panel-2:#f0f2f8; --fg:#15172a; --muted:#5d6478;
+      --line:#e6e8f0; --line-2:#d7dbe8; --accent:#1a9d6b; --accent-2:#0f7a52; --accent-soft:rgba(26,157,107,.12);
+      --gold:#b58900; --gold-soft:rgba(181,137,0,.12); --danger:#b42318; --shadow:0 1px 2px rgba(20,23,42,.04),0 8px 24px rgba(20,23,42,.06);
+      --radius:14px; --radius-sm:10px; --max:1080px;
+      --font:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+      --mono:ui-monospace,SFMono-Regular,"Cascadia Code",Consolas,monospace;
+    }
+    @media (prefers-color-scheme: dark){
+      :root{
+        --bg:#0e0f17; --panel:#161826; --panel-2:#1d2030; --fg:#eceefb; --muted:#a6acc4;
+        --line:#262a3d; --line-2:#333851; --accent:#37c894; --accent-2:#52d6a6; --accent-soft:rgba(55,200,148,.14);
+        --gold:#e3b341; --gold-soft:rgba(227,179,65,.14); --danger:#ff7b72; --shadow:0 1px 2px rgba(0,0,0,.3),0 10px 30px rgba(0,0,0,.35);
+      }
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;font:16px/1.55 var(--font);color:var(--fg);background:
+      radial-gradient(1200px 600px at 100% -10%, var(--accent-soft), transparent 60%),
+      radial-gradient(900px 500px at -10% 0%, var(--gold-soft), transparent 55%), var(--bg); min-height:100vh}
+    a{color:var(--accent-2)}
+    .wrap{max-width:var(--max);margin:0 auto;padding:clamp(14px,3vw,28px)}
+    /* hero */
+    .hero{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;
+      padding:clamp(18px,3vw,28px);border:1px solid var(--line);border-radius:var(--radius);background:var(--panel);box-shadow:var(--shadow)}
+    .brand{display:flex;gap:14px;align-items:center;min-width:0}
+    .logo{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;font-size:26px;
+      background:linear-gradient(135deg,var(--accent),var(--accent-2));box-shadow:0 6px 18px rgba(26,157,107,.35);flex:0 0 auto}
+    h1{font-size:clamp(1.1rem,2.2vw,1.45rem);margin:0;letter-spacing:-.01em;overflow-wrap:break-word}
+    .sub{margin:.25rem 0 0;color:var(--muted);font-size:.95rem;max-width:60ch}
+    .chips{display:flex;flex-wrap:wrap;gap:8px}
+    .chip{display:inline-flex;align-items:center;gap:6px;padding:.32rem .7rem;border-radius:999px;border:1px solid var(--line);
+      background:var(--panel-2);color:var(--muted);font-size:.82rem;font-weight:600}
+    .chip b{color:var(--fg)}
+    .dot{width:8px;height:8px;border-radius:50%;background:var(--accent);display:inline-block}
+    /* steps */
+    .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0}
+    @media(max-width:720px){.steps{grid-template-columns:1fr}}
+    .step{display:flex;gap:10px;align-items:center;padding:12px 14px;border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--panel)}
+    .step .n{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;font-weight:800;color:#fff;background:var(--accent);flex:0 0 auto;font-size:.85rem}
+    .step .t{font-weight:700;font-size:.92rem}
+    .step .d{color:var(--muted);font-size:.82rem}
+    /* notice */
+    .notice{margin:0 0 18px;border:1px solid var(--line);border-left:4px solid var(--gold);padding:12px 14px;border-radius:var(--radius-sm);background:var(--gold-soft);font-size:.9rem}
+    .notice summary{cursor:pointer;font-weight:700;list-style:none}
+    .notice summary::-webkit-details-marker{display:none}
+    .notice summary::after{content:"▾";float:right;color:var(--muted)}
+    .notice[open] summary::after{content:"▴"}
+    .notice ul{margin:.5rem 0 0;padding-left:1.1rem;color:var(--muted)}
+    .notice li{margin:.3rem 0}
+    /* cards */
+    .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:clamp(14px,2.5vw,20px);box-shadow:var(--shadow);margin-bottom:18px}
+    .card h2{margin:.1rem 0 .5rem;font-size:1.12rem;display:flex;align-items:center;gap:8px}
+    .card h2 .num{width:24px;height:24px;border-radius:7px;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent-2);font-size:.8rem;font-weight:800}
+    .muted{color:var(--muted);font-size:.9rem}
+    .hint{color:var(--muted);font-size:.85rem;margin:.4rem 0 .9rem}
+    code{font-family:var(--mono);font-size:.86em;background:var(--panel-2);padding:.08rem .35rem;border-radius:6px}
+    /* form */
+    .form-grid{display:grid;gap:12px;grid-template-columns:1fr 1.6fr}
+    @media(max-width:640px){.form-grid{grid-template-columns:1fr}}
+    .field{display:flex;flex-direction:column;gap:.35rem}
+    .field label{font-weight:700;font-size:.88rem}
+    .field .label-sub{font-weight:500;color:var(--muted);font-size:.8rem}
+    input[type=text],textarea{width:100%;padding:.65rem .75rem;border:1px solid var(--line-2);border-radius:var(--radius-sm);
+      background:var(--panel);color:var(--fg);font:inherit}
+    input[type=text]:focus,textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+    textarea{min-height:170px;font-family:var(--mono);font-size:.86rem;resize:vertical}
+    .ta-wrap{position:relative}
+    .ta-label{display:flex;justify-content:space-between;gap:8px;align-items:baseline;flex-wrap:wrap}
+    /* buttons */
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:.45rem;padding:.62rem 1rem;border-radius:var(--radius-sm);
+      border:1px solid var(--line-2);background:var(--panel-2);color:var(--fg);font:inherit;font-weight:700;cursor:pointer;transition:.15s;text-decoration:none;line-height:1}
+    .btn:hover{border-color:var(--accent);transform:translateY(-1px)}
+    .btn:focus-visible{outline:none;box-shadow:0 0 0 3px var(--accent-soft)}
+    .btn.primary{background:var(--accent);border-color:transparent;color:#fff}
+    .btn.primary:hover{background:var(--accent-2)}
+    .btn.ghost{background:transparent}
+    .btn.sm{padding:.45rem .7rem;font-size:.85rem}
+    .btn.danger{color:var(--danger);border-color:var(--line-2);background:transparent}
+    .actions{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:.9rem;align-items:center}
+    .file-btn{position:relative;overflow:hidden;cursor:pointer}
+    .file-btn input[type=file]{position:absolute;inset:0;opacity:0;cursor:pointer}
+    /* status */
+    .status{margin-top:.9rem;padding:.6rem .8rem;border-radius:var(--radius-sm);border:1px solid var(--line);background:var(--panel-2);
+      color:var(--muted);font-size:.88rem;min-height:1.2em}
+    .status.ok{border-color:var(--accent);color:var(--accent-2);background:var(--accent-soft)}
+    .status.err{border-color:var(--danger);color:var(--danger)}
+    /* results */
+    #results{scroll-margin-top:12px}
+    .summary{margin:.2rem 0 1rem}
+    .grid2{display:grid;gap:14px;grid-template-columns:1fr 1fr}
+    .rankings{display:grid;gap:14px;grid-template-columns:1fr}
+    @media(max-width:820px){.grid2{grid-template-columns:1fr}}
+    .rank-card{border:1px solid var(--line);border-radius:var(--radius-sm);padding:12px;background:var(--panel-2)}
+    .rank-card h3{margin:.1rem 0 .5rem;font-size:1rem;display:flex;align-items:center;gap:8px}
+    .table-wrap{overflow:auto;border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--panel);max-height:420px}
+    table{border-collapse:collapse;width:100%;font-size:.88rem}
+    th,td{border-bottom:1px solid var(--line);padding:.55rem .6rem;text-align:left;vertical-align:top;white-space:nowrap}
+    td.prod{white-space:normal;min-width:180px}
+    th{background:var(--panel-2);position:sticky;top:0;font-size:.78rem;text-transform:uppercase;letter-spacing:.03em;color:var(--muted)}
+    tbody tr:hover{background:var(--panel-2)}
+    .num{text-align:right;font-variant-numeric:tabular-nums}
+    .save{color:var(--accent-2);font-weight:700}
+    .empty{padding:1rem;color:var(--muted);text-align:center}
+    /* messages */
+    .msg{border:1px solid var(--line);border-radius:var(--radius-sm);padding:12px;margin:.8rem 0;background:var(--panel)}
+    .msg pre{white-space:pre-wrap;word-break:break-word;margin:0 0 .7rem;font-family:var(--mono);font-size:.86rem;background:var(--panel-2);border-radius:var(--radius-sm);padding:.75rem}
+    .pill{display:inline-block;padding:.12rem .5rem;border:1px solid var(--line);border-radius:999px;font-size:.75rem;color:var(--muted);background:var(--panel-2)}
+    .pill.ok{color:var(--accent-2);border-color:var(--accent);background:var(--accent-soft)}
+    .wa-pre{white-space:pre-wrap;word-break:break-all;font-family:var(--mono);font-size:.78rem;background:var(--panel-2);border:1px solid var(--line);border-radius:var(--radius-sm);padding:.7rem;max-height:220px;overflow:auto}
+    .section-title{margin:1.2rem 0 .4rem;font-size:1rem}
+    .divider{height:1px;background:var(--line);margin:1rem 0}
+    footer{color:var(--muted);font-size:.85rem;padding:8px 4px 30px;text-align:center}
+    .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+
+    <!-- HERO -->
+    <header class="hero">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">🛍️</div>
+        <div>
+          <h1>Sistema de Busca Natura Promo (Não Oficial)</h1>
+          <p class="sub">Varredura + ranking + mensagens. Local, <b>sem dependências</b>, <b>reversível</b>. <b>Não envia WhatsApp</b>, <b>não varre a Natura</b>.</p>
+        </div>
+      </div>
+      <div class="chips" aria-label="Configuração atual">
+        <span class="chip"><span class="dot"></span>Cupom <b id="couponShown">APROVADO</b></span>
+        <span class="chip">Loja <b id="storeShown">minhaloja…/wanessafrancoo</b></span>
+      </div>
+    </header>
+
+    <!-- STEPS -->
+    <nav class="steps" aria-label="Fluxo">
+      <div class="step"><span class="n">1</span><div><div class="t">Dados reais</div><div class="d">Cole ou importe CSV/JSON (ou use os já carregados)</div></div></div>
+      <div class="step"><span class="n">2</span><div><div class="t">Gerar</div><div class="d">Maior % off + maior R$ economizado</div></div></div>
+      <div class="step"><span class="n">3</span><div><div class="t">Enviar você mesmo</div><div class="d">Copiar / wa.me / baixar (nada é enviado)</div></div></div>
+    </nav>
+
+    <!-- NOTICE -->
+    <details class="notice">
+      <summary>⚠️ Honestidade e conformidade — leia antes de enviar</summary>
+      <ul>
+        <li><strong>Não varre a Natura.</strong> <code>natura.com.br</code> dá 403; <code>minhaloja.natura.com</code> tem <code>robots.txt: User-agent * / Disallow: /</code>; sem API oficial; JS/auth/anti-bot; preços mudam. Você cola/importa <strong>dados reais</strong> (ou usa API autorizada). <strong>Nada é inventado.</strong></li>
+        <li><strong>Dados reais ≠ garantido para você.</strong> Os itens carregados são públicos <em>agora</em>; confira na <strong>sua</strong> loja, no <strong>carrinho</strong>, <strong>estoque</strong>, <strong>região</strong>, <strong>validade</strong>. Preço no carrinho prevalece.</li>
+        <li>Cupom <strong>APROVADO</strong> no texto; <strong>não verificado</strong> na conta Natura para estes itens; revalide validade/restrições.</li>
+        <li>Preço <strong>De/Por</strong> precisa ser real e atual; mensagem só sai com <strong>dados mínimos reais</strong> + promoção real.</li>
+        <li><strong>Não envia</strong>; você envia; só para <strong>clientes com opt-in</strong>; mantenha <strong>opt-out</strong>; <strong>LGPD</strong>; sem spam; não impersonar Natura; <strong>você é responsável</strong>.</li>
+        <li><strong>Privacidade:</strong> nada salvo no servidor; não armazena clientes; não pede senha; dados ficam só nesta página.</li>
+        <li><strong>Reversível:</strong> apague <code>index.html</code>; nada é apagado pelo app.</li>
+      </ul>
+    </details>
+
+    <main>
+      <!-- STEP 1 -->
+      <section class="card" aria-labelledby="h1">
+        <h2 id="h1"><span class="num">1</span> Dados da promoção</h2>
+        <p class="hint">CSV (<code>;</code> ou <code>,</code>) ou JSON. Campos: <code>produto</code>, <code>preco_antigo</code>, <code>preco_atual</code>, <code>link</code>, <code>validade</code>, <code>estoque</code>. Preços <code>1.234,56</code> / <code>1234.56</code> / <code>R$ 99,90</code>. <strong>Não inclua dados de clientes.</strong></p>
+
+        <div class="form-grid">
+          <div class="field">
+            <label for="coupon">Cupom</label>
+            <input id="coupon" type="text" value="APROVADO" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="storeUrl">Link da sua loja Natura</label>
+            <input id="storeUrl" type="text" value="https://www.minhaloja.natura.com/consultoria/wanessafrancoo" autocomplete="off">
+          </div>
+        </div>
+
+        <div class="field" style="margin-top:12px">
+          <div class="ta-label">
+            <label for="input">Promoções <span class="label-sub">(já carregado: <strong>dados reais</strong> da Natura/Kaiak; verificar antes)</span></label>
+            <span class="pill" id="countPill">—</span>
+          </div>
+          <div class="ta-wrap"><textarea id="input" spellcheck="false" placeholder="produto;preco_antigo;preco_atual;link;validade;estoque"></textarea></div>
+        </div>
+
+        <div class="actions">
+          <label class="btn file-btn" title="Importar CSV/JSON">📎 Importar arquivo
+            <input id="file" type="file" accept=".csv,.json,text/csv,application/json" aria-label="Importar arquivo CSV ou JSON">
+          </label>
+          <button id="run" class="btn primary" type="button">✨ Gerar rankings + mensagens</button>
+          <button id="loadExample" class="btn ghost" type="button">🧪 Carregar exemplo fake</button>
+          <button id="resetReal" class="btn ghost" type="button">↩︎ Recarregar dados reais</button>
+          <button id="clear" class="btn ghost danger" type="button">🗑️ Limpar</button>
+        </div>
+        <div id="status" class="status" role="status" aria-live="polite"></div>
+      </section>
+
+      <!-- STEP 2/3 -->
+      <section id="results" class="card" hidden aria-labelledby="h2">
+        <h2 id="h2"><span class="num">2</span> Resultados</h2>
+        <p id="summary" class="muted summary"></p>
+
+        <div class="rankings">
+          <div class="rank-card">
+            <h3>🔥 Maior % OFF</h3>
+            <div class="table-wrap" id="tablePct"></div>
+            <div class="actions">
+              <button class="btn sm" type="button" data-download="maior-percentual-off.json" data-source="rankPct">Baixar JSON</button>
+            </div>
+          </div>
+          <div class="rank-card">
+            <h3>💰 Maior R$ economizado</h3>
+            <div class="table-wrap" id="tableVal"></div>
+            <div class="actions">
+              <button class="btn sm" type="button" data-download="maior-valor-economizado.json" data-source="rankVal">Baixar JSON</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="grid2">
+          <div>
+            <h3 class="section-title">🔥 Mensagens — maior % off</h3>
+            <div class="actions" style="margin-top:0">
+              <button class="btn sm" type="button" data-download="messages-maior-percentual-off.txt" data-source="msgsPct">Baixar .txt</button>
+              <button class="btn sm" type="button" data-download="wa-links-maior-percentual-off.txt" data-source="waPct">Baixar wa.me</button>
+            </div>
+            <div id="msgsPct"></div>
+          </div>
+          <div>
+            <h3 class="section-title">💰 Mensagens — maior R$ economizado</h3>
+            <div class="actions" style="margin-top:0">
+              <button class="btn sm" type="button" data-download="messages-maior-valor-economizado.txt" data-source="msgsVal">Baixar .txt</button>
+              <button class="btn sm" type="button" data-download="wa-links-maior-valor-economizado.txt" data-source="waVal">Baixar wa.me</button>
+            </div>
+            <div id="msgsVal"></div>
+          </div>
+        </div>
+
+        <details style="margin-top:1rem">
+          <summary class="muted" style="cursor:pointer">Ver links <code>wa.me</code> (não enviados)</summary>
+          <h4 class="section-title">Maior % off</h4><pre class="wa-pre" id="waPct"></pre>
+          <h4 class="section-title">Maior R$ economizado</h4><pre class="wa-pre" id="waVal"></pre>
+        </details>
+      </section>
+    </main>
+
+    <footer>
+      <p>natura-promo · página <code>index.html</code> · local · sem dependências · <strong>não envia</strong> · <strong>não varre Natura</strong> · reversível.
+      Sirva com <code>python -m http.server</code>, <code>npx serve .</code>, ou abra direto (entrada manual funciona sem servidor).</p>
+    </footer>
+  </div>
+
+  <script>
+  "use strict";
+
+  const COUPON_DEFAULT = "APROVADO";
+  const STORE_DEFAULT = "https://www.minhaloja.natura.com/consultoria/wanessafrancoo";
+
+  const EXAMPLE_CSV =
+`produto;preco_antigo;preco_atual;link;validade;estoque
+Nome do produto A;99,90;59,90;https://www.minhaloja.natura.com/consultoria/wanessafrancoo/produto-a;2026-12-31;sim
+Nome do produto B;150,00;89,90;https://www.minhaloja.natura.com/consultoria/wanessafrancoo/produto-b;;sim
+Nome do produto C;79,90;79,90;https://www.minhaloja.natura.com/consultoria/wanessafrancoo/produto-c;;sim
+Nome do produto D;59,90;29,90;https://www.minhaloja.natura.com/consultoria/wanessafrancoo/produto-d;;nao`;
+
+  /* Dados REAIS coletados agora via busca pública da Natura (natura.com.br) — Kaiak.
+     NÃO garante disponibilidade na SUA loja nem preço final no carrinho; verifique.
+     Cupom APROVADO não verificado para estes itens; validade/estoque = verificar.
+     Igual em promos.real.csv. */
+  const REAL_CSV =
+`produto;preco_antigo;preco_atual;link;validade;estoque;fonte
+Deo Colônia Masculino Kaiak Vital 100 ml;189,90;151,92;https://www.natura.com.br/p/desodorante-colonia-kaiak-vital-masculino-100-ml/NATBRA-108406;;verificar;natura.com.br NATBRA-108406 Oferta Relâmpago -20%
+Deo Colônia Masculino Kaiak Extremo 100 ml;189,90;124,95;https://www.natura.com.br/p/kaiak-extremo-desodorante-colonia-masculino-100-ml/NATBRA-115668;;verificar;natura.com.br NATBRA-115668 -34%
+Kit Refis Desodorante Spray Corporal Kaiak Masculino 2 un de 100 ml;89,80;44,90;https://www.natura.com.br/p/kit-refis-desodorante-spray-corporal-kaiak-masculino-2-un-de-100-ml/NATBRA-278980;;verificar;natura.com.br NATBRA-278980 -50%`;
+
+  const FIELD_ALIASES = {
+    produto: ["produto","product","nome","name","titulo","title"],
+    preco_antigo: ["preco_antigo","precoantigo","de","preco_de","old_price","preco_original","original_price","lista","preco_lista"],
+    preco_atual: ["preco_atual","precoatual","por","preco_por","new_price","preco","price","preco_promocional","sale_price"],
+    link: ["link","url","product_url","link_produto","href"],
+    validade: ["validade","valid_until","expires","data_fim","prazo"],
+    estoque: ["estoque","stock","in_stock","disponivel","available"]
+  };
+
+  /* ---------------- utils ---------------- */
+  function parseMoney(v){
+    if (v===null||v===undefined) return NaN;
+    if (typeof v==="number") return Number.isFinite(v)?v:NaN;
+    let s=String(v).trim(); if(!s) return NaN;
+    s=s.replace(/R\$/gi,"").replace(/\s/g,"");
+    if (s.includes(",")&&s.includes(".")){
+      if (s.lastIndexOf(",")>s.lastIndexOf(".")) s=s.replace(/\./g,"").replace(",",".");
+      else s=s.replace(/,/g,"");
+    } else if (s.includes(",")) s=s.replace(",",".");
+    const n=Number(s); return Number.isFinite(n)?n:NaN;
+  }
+  function fmtBRL(n){ return Number.isFinite(n)? n.toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2}) : ""; }
+  function pct(n){ return Number.isFinite(n)? n.toFixed(1).replace(".",",") : ""; }
+  function esc(s){ return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+
+  function parseCSV(text){
+    const rows=[]; let field="",row=[],inQ=false,sep=",";
+    const firstLine=text.split(/\r?\n/,1)[0]||"";
+    sep=(firstLine.includes(";")&&!firstLine.includes(","))?";":",";
+    for(let i=0;i<text.length;i++){
+      const c=text[i];
+      if(inQ){ if(c==='"'){ if(text[i+1]==='"'){field+='"';i++;} else inQ=false; } else field+=c; }
+      else if(c==='"') inQ=true;
+      else if(c===sep){ row.push(field); field=""; }
+      else if(c==="\n"){ row.push(field); rows.push(row); row=[]; field=""; }
+      else if(c==="\r"){ /* ignora */ }
+      else field+=c;
+    }
+    if(field.length||row.length){ row.push(field); rows.push(row); }
+    const clean=rows.filter(r=>r.some(x=>x.trim()!==""));
+    if(!clean.length) return [];
+    const headers=clean[0].map(h=>h.trim().toLowerCase());
+    return clean.slice(1).map(cols=>{ const o={}; headers.forEach((h,idx)=>{o[h]=(cols[idx]??"").trim();}); return o; });
+  }
+  function pick(obj,keys){
+    for(const k of keys){
+      if(obj[k]!==undefined&&obj[k]!==null&&String(obj[k]).trim()!=="") return obj[k];
+      const found=Object.keys(obj).find(x=>x.toLowerCase()===k);
+      if(found&&String(obj[found]).trim()!=="") return obj[found];
+    }
+    return "";
+  }
+  function normalizeProduct(p){
+    return {
+      produto:String(pick(p,FIELD_ALIASES.produto)).trim(),
+      preco_antigo:parseMoney(pick(p,FIELD_ALIASES.preco_antigo)),
+      preco_atual:parseMoney(pick(p,FIELD_ALIASES.preco_atual)),
+      link:String(pick(p,FIELD_ALIASES.link)).trim(),
+      validade:String(pick(p,FIELD_ALIASES.validade)).trim(),
+      estoque:String(pick(p,FIELD_ALIASES.estoque)).trim(),
+      fonte:String(p.fonte||p.source||"").trim()
+    };
+  }
+  function computePromo(p){
+    const de=p.preco_antigo,por=p.preco_atual;
+    const hasOld=Number.isFinite(de)&&de>0, hasNew=Number.isFinite(por)&&por>=0;
+    const economizado=hasOld&&hasNew?Math.max(0,de-por):0;
+    const pct_off=hasOld&&hasNew&&economizado>0?(economizado/de)*100:0;
+    const isPromo=hasOld&&hasNew&&economizado>0&&pct_off>0;
+    const hasMinForMessage=!!(p.produto&&hasOld&&hasNew&&p.link&&isPromo);
+    return {...p,economizado,pct_off,isPromo,hasMinForMessage};
+  }
+  function rank(products){
+    const promos=products.map(computePromo).filter(p=>p.isPromo);
+    const porPercentual=[...promos].sort((a,b)=>(b.pct_off-a.pct_off)||(b.economizado-a.economizado));
+    const porValor=[...promos].sort((a,b)=>(b.economizado-a.economizado)||(b.pct_off-a.pct_off));
+    return {promos,porPercentual,porValor};
+  }
+  function readInput(text){
+    const trimmed=text.trim(); if(!trimmed) return [];
+    if(trimmed.startsWith("[")||trimmed.startsWith("{")){
+      const data=JSON.parse(trimmed);
+      const arr=Array.isArray(data)?data:(data.products||data.promos||data.items||[data]);
+      return arr.map(normalizeProduct);
+    }
+    return parseCSV(trimmed).map(normalizeProduct);
+  }
+  function buildMessage(p,{coupon,storeUrl}){
+    return ["🛍️ Promoção encontrada!","",
+      `- Produto: ${p.produto}`,`- De: R$ ${fmtBRL(p.preco_antigo)}`,`- Por: R$ ${fmtBRL(p.preco_atual)}`,"",
+      `Use o cupom ${coupon}`,"",`Compre aqui: ${storeUrl}`, p.link?`Produto: ${p.link}`:null].filter(Boolean).join("\n");
+  }
+  function waLink(text){ return `https://wa.me/?text=${encodeURIComponent(text)}`; }
+
+  /* ---------------- render ---------------- */
+  function table(items){
+    if(!items.length) return `<div class="empty">Nenhuma promoção real com dados mínimos. <strong>Nada inventado.</strong></div>`;
+    const rows=items.map((p,i)=>`<tr>
+      <td class="num">${i+1}</td>
+      <td class="prod">${esc(p.produto)}</td>
+      <td class="num">R$ ${fmtBRL(p.preco_antigo)}</td>
+      <td class="num">R$ ${fmtBRL(p.preco_atual)}</td>
+      <td class="num save">R$ ${fmtBRL(p.economizado)}</td>
+      <td class="num save">${pct(p.pct_off)}%</td>
+      <td>${p.validade?esc(p.validade):'<span class="muted">verificar</span>'}</td>
+      <td>${p.estoque?esc(p.estoque):'<span class="muted">verificar</span>'}</td>
+      <td>${p.link?`<a href="${esc(p.link)}" target="_blank" rel="noopener noreferrer">link</a>`:'<span class="muted">—</span>'}</td>
+    </tr>`).join("");
+    return `<table><thead><tr>
+      <th>#</th><th>Produto</th><th class="num">De</th><th class="num">Por</th>
+      <th class="num">Economiza</th><th class="num">% off</th><th>Validade</th><th>Estoque</th><th>Link</th>
+    </tr></thead><tbody>${rows}</tbody></table>`;
+  }
+  function msgBlocks(items,{coupon,storeUrl}){
+    if(!items.length) return `<div class="empty">Sem mensagens (sem dados mínimos reais).</div>`;
+    return items.map(p=>{
+      const m=buildMessage(p,{coupon,storeUrl});
+      const wa=waLink(m);
+      return `<div class="msg">
+        <pre>${esc(m)}</pre>
+        <div class="actions">
+          <button class="btn sm" type="button" data-copy="${esc(m).replace(/"/g,"&quot;")}">📋 Copiar</button>
+          <a class="btn sm primary" href="${esc(wa)}" target="_blank" rel="noopener noreferrer">💬 Abrir wa.me <span class="pill" style="margin-left:.3rem">você confirma</span></a>
+          <span class="pill ok">não enviado</span>
+        </div>
+      </div>`;
+    }).join("");
+  }
+
+  const generated = {};
+  async function copyText(text){
+    // Clipboard API (segura em https/iframe com permissão) + fallback execCommand. Não falha silenciosamente.
+    try{ if(navigator.clipboard && window.isSecureContext){ await navigator.clipboard.writeText(text); return true; } }catch{}
+    try{ const ta=document.createElement("textarea"); ta.value=text; ta.setAttribute("readonly",""); ta.style.position="fixed"; ta.style.top="-1000px"; ta.style.opacity="0"; document.body.appendChild(ta); ta.select(); const ok=document.execCommand("copy"); ta.remove(); return ok; }catch{ return false; }
+  }
+  function download(name,text){
+    const blob=new Blob([text],{type:"text/plain;charset=utf-8"});
+    const url=URL.createObjectURL(blob);
+    const a=document.createElement("a"); a.href=url; a.download=name; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(()=>URL.revokeObjectURL(url),1000);
+  }
+  function setStatus(msg,kind){
+    const el=document.getElementById("status"); el.textContent=msg;
+    el.classList.remove("ok","err"); if(kind) el.classList.add(kind);
+  }
+
+  /* ---------------- main ---------------- */
+  function generate(){
+    const coupon=(document.getElementById("coupon").value||COUPON_DEFAULT).trim();
+    const storeUrl=(document.getElementById("storeUrl").value||STORE_DEFAULT).trim();
+    document.getElementById("storeShown").textContent=storeUrl.replace(/^https?:\/\//,"");
+    document.getElementById("couponShown").textContent=coupon;
+
+    let products=[];
+    try{ products=readInput(document.getElementById("input").value); }
+    catch(e){ setStatus("Erro ao ler dados: "+e.message,"err"); return; }
+
+    const {promos,porPercentual,porValor}=rank(products);
+    const msgItemsPct=porPercentual.filter(p=>p.hasMinForMessage);
+    const msgItemsVal=[...msgItemsPct].sort((a,b)=>(b.economizado-a.economizado)||(b.pct_off-a.pct_off));
+
+    document.getElementById("tablePct").innerHTML=table(porPercentual);
+    document.getElementById("tableVal").innerHTML=table(porValor);
+
+    generated.rankPct=JSON.stringify(porPercentual,null,2);
+    generated.rankVal=JSON.stringify(porValor,null,2);
+    generated.msgsPct=msgItemsPct.map(p=>buildMessage(p,{coupon,storeUrl})).map((m,i)=>`#${i+1}\n${m}`).join("\n\n---\n\n");
+    generated.msgsVal=msgItemsVal.map(p=>buildMessage(p,{coupon,storeUrl})).map((m,i)=>`#${i+1}\n${m}`).join("\n\n---\n\n");
+    generated.waPct=msgItemsPct.map(p=>waLink(buildMessage(p,{coupon,storeUrl}))).join("\n");
+    generated.waVal=msgItemsVal.map(p=>waLink(buildMessage(p,{coupon,storeUrl}))).join("\n");
+
+    document.getElementById("msgsPct").innerHTML=msgBlocks(msgItemsPct,{coupon,storeUrl});
+    document.getElementById("msgsVal").innerHTML=msgBlocks(msgItemsVal,{coupon,storeUrl});
+    document.getElementById("waPct").textContent=generated.waPct||"—";
+    document.getElementById("waVal").textContent=generated.waVal||"—";
+
+    document.getElementById("summary").textContent=
+      `${products.length} item(ns) lido(s) · ${promos.length} promoção(ões) real(is) · ` +
+      `${msgItemsPct.length} mensagem(ns). Nada enviado. Verifique preço/estoque/validade/cupom.`;
+    document.getElementById("countPill").textContent=`${products.length} item(ns)`;
+    document.getElementById("results").hidden=false;
+    setStatus("OK. Rankings gerados. NADA foi enviado. Verifique antes de enviar.","ok");
+    document.getElementById("results").scrollIntoView({behavior:"smooth",block:"start"});
+  }
+
+  /* ---------------- events ---------------- */
+  document.getElementById("input").value=REAL_CSV;
+  document.getElementById("storeShown").textContent="minhaloja…/wanessafrancoo";
+  document.getElementById("couponShown").textContent=COUPON_DEFAULT;
+
+  document.getElementById("run").addEventListener("click",generate);
+  document.getElementById("loadExample").addEventListener("click",()=>{
+    document.getElementById("input").value=EXAMPLE_CSV; setStatus("Exemplo FAKE carregado (teste). Não são dados reais."); });
+  document.getElementById("resetReal").addEventListener("click",()=>{
+    document.getElementById("input").value=REAL_CSV; setStatus("Dados reais recarregados. Verificar antes de enviar.","ok"); });
+  document.getElementById("clear").addEventListener("click",()=>{
+    document.getElementById("input").value=""; document.getElementById("results").hidden=true; setStatus(""); document.getElementById("countPill").textContent="—"; });
+  document.getElementById("file").addEventListener("change",async(e)=>{
+    const f=e.target.files&&e.target.files[0]; if(!f) return;
+    document.getElementById("input").value=await f.text();
+    setStatus("Arquivo importado: "+f.name+" (não salvo, não enviado).","ok");
+  });
+  // Ctrl/Cmd+Enter gera
+  document.getElementById("input").addEventListener("keydown",(e)=>{ if((e.ctrlKey||e.metaKey)&&e.key==="Enter") generate(); });
+
+  document.addEventListener("click",(e)=>{
+    const t=e.target; if(!t||!t.dataset) return;
+    if(t.dataset.copy!==undefined){
+      const orig=t.textContent;
+      copyText(t.dataset.copy).then(ok=>{ t.textContent=ok?"✓ Copiado":"Selecione e copie"; setTimeout(()=>t.textContent=orig,1400); });
+    }
+    if(t.dataset.download){ download(t.dataset.download, generated[t.dataset.source]||""); }
+  });
+  </script>
+</body>
+</html>

@@ -1,0 +1,5 @@
+produto;preco_antigo;preco_atual;link;validade;estoque
+Nome do produto A;99,90;59,90;https://www.minhaloja.natura.com/consultoria/wanessafrancoo/produto-a;2026-12-31;sim
+Nome do produto B;150,00;89,90;https://www.minhaloja.natura.com/consultoria/wanessafrancoo/produto-b;;sim
+Nome do produto C;79,90;79,90;https://www.minhaloja.natura.com/consultoria/wanessafrancoo/produto-c;;sim
+Nome do produto D;59,90;29,90;https://www.minhaloja.natura.com/consultoria/wanessafrancoo/produto-d;;nao

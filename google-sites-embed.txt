@@ -1,0 +1,20 @@
+<!-- GOOGLE SITES — EMBED (não publica sozinho) -->
+<!-- 1) Publique o arquivo index.html num host PÚBLICO HTTPS (ex.: GitHub Pages, Cloudflare Pages, Netlify, Firebase Hosting...). -->
+<!--    NÃO aponte para um arquivo local no seu computador: o Google Sites precisa acessar uma URL pública. -->
+<!-- 2) No Google Sites: Editar → Inserir → Incorporar → Incorporar código. -->
+<!-- 3) Cole o trecho abaixo e substitua https://SUA_URL_PUBLICA pelo endereço real (sem barra no final; mantenha /index.html). -->
+<!-- 4) Ajuste height/min-height conforme seu site. -->
+<!-- Observação honesta: Google Sites não hospeda uma página HTML inteira "crua" como página própria; -->
+<!-- ele incorpora via iframe. Scripts/formulários podem ter restrições de sandbox; copiar pode pedir permissão; teste. -->
+<!-- Não coloque dados de clientes. Cupom/preço verificar. Não envia WhatsApp automaticamente. -->
+
+<iframe
+  src="https://SUA_URL_PUBLICA/index.html"
+  title="Sistema de Busca Natura Promo (Não Oficial)"
+  width="100%"
+  height="900"
+  style="border:0;width:100%;max-width:100%;min-height:600px"
+  loading="lazy"
+  referrerpolicy="no-referrer"
+  allow="clipboard-write">
+</iframe>

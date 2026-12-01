@@ -1,0 +1,11 @@
+{
+  "storeUrl": "https://www.minhaloja.natura.com/consultoria/wanessafrancoo",
+  "robots": {
+    "allowed": false,
+    "note": "robots.txt: User-agent * / Disallow: /"
+  },
+  "scanned": false,
+  "products": [],
+  "note": "Varredura automática NÃO realizada por política do site (robots.txt: User-agent * / Disallow: /). Use entrada manual/arquivo. Nenhum dado inventado.",
+  "status": null
+}

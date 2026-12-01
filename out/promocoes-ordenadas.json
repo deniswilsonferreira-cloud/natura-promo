@@ -1,0 +1,35 @@
+[
+  {
+    "produto": "Deo Colônia Masculino Kaiak Vital 100 ml",
+    "preco_antigo": 189.9,
+    "preco_atual": 151.92,
+    "economizado": 37.98000000000002,
+    "pct_off": 20,
+    "link": "https://www.natura.com.br/p/desodorante-colonia-kaiak-vital-masculino-100-ml/NATBRA-108406",
+    "validade": "",
+    "estoque": "verificar",
+    "fonte": "natura.com.br produto NATBRA-108406 + Oferta Relâmpago -20% (R$189,90 -> R$151,92)"
+  },
+  {
+    "produto": "Deo Colônia Masculino Kaiak Extremo 100 ml",
+    "preco_antigo": 189.9,
+    "preco_atual": 124.95,
+    "economizado": 64.95,
+    "pct_off": 34.2,
+    "link": "https://www.natura.com.br/p/kaiak-extremo-desodorante-colonia-masculino-100-ml/NATBRA-115668",
+    "validade": "",
+    "estoque": "verificar",
+    "fonte": "natura.com.br produto NATBRA-115668 -34% (R$189,90 -> R$124,95)"
+  },
+  {
+    "produto": "Kit Refis Desodorante Spray Corporal Kaiak Masculino 2 un de 100 ml",
+    "preco_antigo": 89.8,
+    "preco_atual": 44.9,
+    "economizado": 44.9,
+    "pct_off": 50,
+    "link": "https://www.natura.com.br/p/kit-refis-desodorante-spray-corporal-kaiak-masculino-2-un-de-100-ml/NATBRA-278980",
+    "validade": "",
+    "estoque": "verificar",
+    "fonte": "natura.com.br produto NATBRA-278980 -50% (R$89,80 -> R$44,90)"
+  }
+]
