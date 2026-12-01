@@ -121,6 +121,55 @@
     .divider{height:1px;background:var(--line);margin:1rem 0}
     footer{color:var(--muted);font-size:.85rem;padding:8px 4px 30px;text-align:center}
     .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0}
+
+    /* ===================== MOBILE ===================== */
+    @media(max-width:600px){
+      body{font-size:15px}
+      .wrap{padding:10px}
+      .hero{padding:14px;gap:10px;align-items:flex-start}
+      .brand{gap:10px}
+      .logo{width:44px;height:44px;border-radius:12px;font-size:22px}
+      h1{font-size:1.12rem}
+      .sub{font-size:.88rem;margin-top:.2rem}
+      .chips{width:100%;margin-top:4px}
+      .chip{font-size:.78rem;padding:.28rem .55rem;max-width:100%;overflow-wrap:anywhere}
+      .steps{margin:12px 0;gap:8px}
+      .step{padding:10px}
+      .step .t{font-size:.9rem}
+      .step .d{font-size:.8rem}
+      .notice{padding:10px;font-size:.86rem;margin-bottom:12px}
+      .card{padding:14px;border-radius:12px;margin-bottom:12px}
+      .card h2{font-size:1.05rem}
+      .hint{font-size:.82rem}
+      .form-grid{grid-template-columns:1fr;gap:10px}
+      .field label{font-size:.86rem}
+      input[type=text],textarea{font-size:16px;padding:.7rem .75rem} /* evita zoom iOS */
+      textarea{min-height:150px;font-size:.82rem}
+      .actions{display:grid;grid-template-columns:1fr;gap:.5rem;margin-top:.75rem}
+      .actions .btn,.actions .file-btn,.actions .pill{width:100%}
+      .actions .pill{justify-content:center;text-align:center}
+      .btn{width:100%;padding:.75rem .85rem;font-size:.95rem;min-height:44px}
+      .btn.sm{min-height:40px;font-size:.85rem;padding:.5rem .7rem}
+      .grid2,.rankings{grid-template-columns:1fr;gap:12px}
+      .rank-card{padding:11px}
+      .table-wrap{max-height:none;overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:10px}
+      table{font-size:.82rem;min-width:720px}
+      th,td{padding:.5rem .55rem}
+      td.prod{min-width:150px}
+      .msg{padding:10px;margin:.7rem 0}
+      .msg pre{font-size:.8rem;padding:.65rem;overflow-x:auto;-webkit-overflow-scrolling:touch}
+      .msg .actions{grid-template-columns:1fr}
+      .wa-pre{font-size:.72rem;overflow-x:auto}
+      .section-title{font-size:.95rem}
+      .divider{margin:.8rem 0}
+      footer{font-size:.8rem;padding:8px 4px 22px}
+    }
+    @media(max-width:380px){
+      .wrap{padding:8px}
+      .hero,.card{padding:12px}
+      h1{font-size:1.05rem}
+      table{min-width:640px}
+    }
   </style>
 </head>
 <body>
