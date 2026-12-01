@@ -181,7 +181,6 @@
         <div class="logo" aria-hidden="true">🛍️</div>
         <div>
           <h1>Sistema de Busca Natura Promo (Não Oficial)</h1>
-          <p class="sub">Varredura + ranking + mensagens. Local, <b>sem dependências</b>, <b>reversível</b>. <b>Não envia WhatsApp</b>, <b>não varre a Natura</b>.</p>
         </div>
       </div>
       <div class="chips" aria-label="Configuração atual">
@@ -196,20 +195,6 @@
       <div class="step"><span class="n">2</span><div><div class="t">Gerar</div><div class="d">Maior % off + maior R$ economizado</div></div></div>
       <div class="step"><span class="n">3</span><div><div class="t">Enviar você mesmo</div><div class="d">Copiar / wa.me / baixar (nada é enviado)</div></div></div>
     </nav>
-
-    <!-- NOTICE -->
-    <details class="notice">
-      <summary>⚠️ Honestidade e conformidade — leia antes de enviar</summary>
-      <ul>
-        <li><strong>Não varre a Natura.</strong> <code>natura.com.br</code> dá 403; <code>minhaloja.natura.com</code> tem <code>robots.txt: User-agent * / Disallow: /</code>; sem API oficial; JS/auth/anti-bot; preços mudam. Você cola/importa <strong>dados reais</strong> (ou usa API autorizada). <strong>Nada é inventado.</strong></li>
-        <li><strong>Dados reais ≠ garantido para você.</strong> Os itens carregados são públicos <em>agora</em>; confira na <strong>sua</strong> loja, no <strong>carrinho</strong>, <strong>estoque</strong>, <strong>região</strong>, <strong>validade</strong>. Preço no carrinho prevalece.</li>
-        <li>Cupom <strong>APROVADO</strong> no texto; <strong>não verificado</strong> na conta Natura para estes itens; revalide validade/restrições.</li>
-        <li>Preço <strong>De/Por</strong> precisa ser real e atual; mensagem só sai com <strong>dados mínimos reais</strong> + promoção real.</li>
-        <li><strong>Não envia</strong>; você envia; só para <strong>clientes com opt-in</strong>; mantenha <strong>opt-out</strong>; <strong>LGPD</strong>; sem spam; não impersonar Natura; <strong>você é responsável</strong>.</li>
-        <li><strong>Privacidade:</strong> nada salvo no servidor; não armazena clientes; não pede senha; dados ficam só nesta página.</li>
-        <li><strong>Reversível:</strong> apague <code>index.html</code>; nada é apagado pelo app.</li>
-      </ul>
-    </details>
 
     <main>
       <!-- STEP 1 -->
@@ -227,6 +212,10 @@
             <input id="storeUrl" type="text" value="https://www.minhaloja.natura.com/consultoria/wanessafrancoo" autocomplete="off">
           </div>
         </div>
+        <div class="field" style="margin-top:10px">
+          <label for="scanApiUrl">Backend de busca web <span class="label-sub">(opcional; para buscar internet + últimas 24h; sem chave no navegador)</span></label>
+          <input id="scanApiUrl" type="url" placeholder="https://seu-backend.exemplo (vazio = sem busca web 24h)" autocomplete="off">
+        </div>
 
         <div class="field" style="margin-top:12px">
           <div class="ta-label">
@@ -241,7 +230,6 @@
             <input id="file" type="file" accept=".csv,.json,text/csv,application/json" aria-label="Importar arquivo CSV ou JSON">
           </label>
           <button id="run" class="btn primary" type="button">✨ Gerar rankings + mensagens</button>
-          <button id="loadExample" class="btn ghost" type="button">🧪 Carregar exemplo fake</button>
           <button id="resetReal" class="btn ghost" type="button">↩︎ Recarregar dados reais</button>
           <button id="clear" class="btn ghost danger" type="button">🗑️ Limpar</button>
         </div>
@@ -300,8 +288,7 @@
     </main>
 
     <footer>
-      <p>natura-promo · página <code>index.html</code> · local · sem dependências · <strong>não envia</strong> · <strong>não varre Natura</strong> · reversível.
-      Sirva com <code>python -m http.server</code>, <code>npx serve .</code>, ou abra direto (entrada manual funciona sem servidor).</p>
+      <p>Desenvolvido por Denis Wilson Lira Ferreira - Protótipo em teste</p>
     </footer>
   </div>
 
@@ -310,13 +297,6 @@
 
   const COUPON_DEFAULT = "APROVADO";
   const STORE_DEFAULT = "https://www.minhaloja.natura.com/consultoria/wanessafrancoo";
-
-  const EXAMPLE_CSV =
-`produto;preco_antigo;preco_atual;link;validade;estoque
-Nome do produto A;99,90;59,90;https://www.minhaloja.natura.com/consultoria/wanessafrancoo/produto-a;2026-12-31;sim
-Nome do produto B;150,00;89,90;https://www.minhaloja.natura.com/consultoria/wanessafrancoo/produto-b;;sim
-Nome do produto C;79,90;79,90;https://www.minhaloja.natura.com/consultoria/wanessafrancoo/produto-c;;sim
-Nome do produto D;59,90;29,90;https://www.minhaloja.natura.com/consultoria/wanessafrancoo/produto-d;;nao`;
 
   /* Dados REAIS coletados agora via busca pública da Natura (natura.com.br) — Kaiak.
      NÃO garante disponibilidade na SUA loja nem preço final no carrinho; verifique.
@@ -397,7 +377,7 @@ Kit Refis Desodorante Spray Corporal Kaiak Masculino 2 un de 100 ml;89,80;44,90;
     const economizado=hasOld&&hasNew?Math.max(0,de-por):0;
     const pct_off=hasOld&&hasNew&&economizado>0?(economizado/de)*100:0;
     const isPromo=hasOld&&hasNew&&economizado>0&&pct_off>0;
-    const hasMinForMessage=!!(p.produto&&hasOld&&hasNew&&p.link&&isPromo);
+    const hasMinForMessage=!!(p.produto&&hasOld&&hasNew&&isPromo);
     return {...p,economizado,pct_off,isPromo,hasMinForMessage};
   }
   function rank(products){
@@ -415,10 +395,113 @@ Kit Refis Desodorante Spray Corporal Kaiak Masculino 2 un de 100 ml;89,80;44,90;
     }
     return parseCSV(trimmed).map(normalizeProduct);
   }
+
+  /* ---------------- scanNatura melhor-esforço (NÃO garante) ----------------
+     Página estática/offline + cross-origin. Só lê página pública se `fetch` permitir.
+     Respeita robots.txt (se não puder verificar, NÃO varre). 403/404/CORS => sem dados.
+     Sem API oficial; sem burla; sem login; sem inventar. */
+  function robotsDisallowsAll(txt){
+    const lines=txt.split(/\r?\n/).map(l=>l.replace(/#.*$/,"").trim()).filter(Boolean);
+    let current=false,disallowAll=false;
+    for(const line of lines){
+      const m=line.match(/^([^:]+):\s*(.*)$/); if(!m) continue;
+      const key=m[1].trim().toLowerCase(),val=m[2].trim();
+      if(key==="user-agent") current=val==="*";
+      else if(key==="disallow"&&current&&val==="/") disallowAll=true;
+    }
+    return disallowAll;
+  }
+  function extractJsonLdProducts(html,baseUrl){
+    const out=[]; const re=/<script[^>]+type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi; let m;
+    while((m=re.exec(html))){
+      let data; try{ data=JSON.parse(m[1].trim()); }catch{ continue; }
+      collectJsonLd(data,out,baseUrl);
+    }
+    return out;
+  }
+  function collectJsonLd(node,out,baseUrl){
+    if(!node||typeof node!=="object") return;
+    if(Array.isArray(node)){ node.forEach(n=>collectJsonLd(n,out,baseUrl)); return; }
+    const types=Array.isArray(node["@type"])?node["@type"]:[node["@type"]];
+    if(types.some(t=>String(t).toLowerCase()==="product")){
+      const offers=node.offers||{}; const offer=Array.isArray(offers)?offers[0]:offers;
+      const price=offer?.price ?? offer?.priceSpecification?.price ?? node.price;
+      const old=offer?.priceSpecification?.price ?? node.priceSpecification?.price;
+      let link=node.url||node["@id"]||""; try{ link=link?new URL(link,baseUrl).href:""; }catch{ link=""; }
+      out.push(normalizeProduct({
+        produto:node.name||"", preco_atual:price,
+        preco_antigo:(old&&parseMoney(old)!==parseMoney(price))?old:"",
+        link, estoque:offer?.availability?String(offer.availability).split("/").pop():"", fonte:baseUrl
+      }));
+    }
+    for(const key of ["@graph","itemListElement","itemList","hasPart","mainEntity"]) if(node[key]) collectJsonLd(node[key],out,baseUrl);
+    if(node.item&&typeof node.item==="object") collectJsonLd(node.item,out,baseUrl);
+  }
+  async function scanNatura(storeUrl){
+    // Cross-origin: pode falhar CORS; robots não lido => NÃO varre.
+    const origin=new URL(storeUrl).origin;
+    let robots="";
+    try{ const r=await fetch(origin+"/robots.txt",{cache:"no-store",credentials:"omit"}); if(!r.ok) return {ok:false,reason:"robots.txt indisponível "+r.status,products:[]}; robots=await r.text(); }
+    catch(e){ return {ok:false,reason:"robots.txt/CORS não pôde ser verificado",products:[]}; }
+    if(robotsDisallowsAll(robots)) return {ok:false,reason:"robots.txt Disallow: /",products:[]};
+    const urls=[storeUrl, origin+"/c/promocoes", origin+"/c/relampago"];
+    const products=[]; let lastReason="nenhum produto estruturado";
+    for(const url of urls){
+      try{
+        const res=await fetch(url,{cache:"no-store",credentials:"omit"});
+        if(!res.ok){ lastReason="HTTP "+res.status; continue; }
+        const html=await res.text();
+        const found=extractJsonLdProducts(html,res.url||url).filter(p=>p.produto&&Number.isFinite(p.preco_atual));
+        products.push(...found);
+      }catch(e){ lastReason="CORS/rede"; }
+    }
+    // dedupe por produto+link
+    const seen=new Set(); const unique=products.filter(p=>{ const k=(p.link||"")+"|"+p.produto; if(seen.has(k)) return false; seen.add(k); return true; });
+    return {ok:unique.length>0,reason:lastReason,products:unique};
+  }
+  /* scanInternet24h — busca internet melhor-esforço.
+     NÃO funciona no navegador sozinho: requer BACKEND próprio + provedor de busca oficial (chave NO SERVIDOR).
+     Últimas 24h só com data real verificável; sem data/fonte, NÃO promete; sem scraping robots; sem inventar. */
+  async function scanInternet24h(query,{hours=24,storeUrl=""}={}){
+    const api=(document.getElementById("scanApiUrl")?.value||window.NATURA_PROMO_SCAN_API||"").trim().replace(/\/$/,"");
+    const until=new Date(); const since=new Date(until.getTime()-hours*3600000);
+    const base={query,hours,since:since.toISOString(),until:until.toISOString(),storeUrl,source:"internet",last24hVerified:false};
+    if(!api) return {ok:false,reason:"scanInternet24h sem backend de busca web; sem API oficial; nada inventado",products:[],...base};
+    try{
+      const res=await fetch(api+"/api/scan-internet-24h",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(base),cache:"no-store",credentials:"omit"});
+      if(!res.ok) return {ok:false,reason:"backend HTTP "+res.status,products:[],...base};
+      const data=await res.json();
+      const raw=Array.isArray(data)?data:(data.products||data.promos||data.items||[]);
+      const products=raw.map(normalizeProduct).filter(p=>p.produto&&Number.isFinite(p.preco_atual));
+      return {ok:products.length>0,reason:data.reason||data.note||"",products,since:data.since||base.since,until:data.until||base.until,last24hVerified:data.last24hVerified===true,...base,...data,products};
+    }catch(e){ return {ok:false,reason:"backend/CORS/rede",products:[],...base}; }
+  }
+  function dedupeProducts(products){
+    const seen=new Set();
+    return products.filter(p=>{ const key=(p.link||"").replace(/\/$/,"")+"|"+String(p.produto||"").toLowerCase(); if(!p.produto||seen.has(key)) return false; seen.add(key); return true; });
+  }
+  async function scanAllReal(storeUrl){
+    // própria loja (robots) + internet 24h (só se backend). Nunca inventa.
+    const own=await scanNatura(storeUrl);
+    const web=await scanInternet24h("Natura produtos promoções consultoras divulgados últimas 24 horas",{hours:24,storeUrl});
+    const products=dedupeProducts([...(own.products||[]),...(web.products||[])]);
+    return {ok:products.length>0,products,own,web,
+      reason:`loja=${own.reason||"ok"}; web24h=${web.reason||"ok"}; last24hVerified=${web.last24hVerified===true}`,since:web.since,until:web.until};
+  }
+  function productsToCSV(products){
+    const escCSV=v=>{ const s=String(v??""); return /[;"\n\r]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s; };
+    const header=["produto","preco_antigo","preco_atual","link","validade","estoque","fonte"];
+    return [header.join(";"),...products.map(p=>[
+      p.produto,Number.isFinite(p.preco_antigo)?String(p.preco_antigo).replace(".",","):"",
+      Number.isFinite(p.preco_atual)?String(p.preco_atual).replace(".",","):"",
+      p.link,p.validade,p.estoque,p.fonte||"scanNatura"
+    ].map(escCSV).join(";"))].join("\n");
+  }
+
   function buildMessage(p,{coupon,storeUrl}){
     return ["🛍️ Promoção encontrada!","",
       `- Produto: ${p.produto}`,`- De: R$ ${fmtBRL(p.preco_antigo)}`,`- Por: R$ ${fmtBRL(p.preco_atual)}`,"",
-      `Use o cupom ${coupon}`, p.link?`Produto: ${p.link}`:null].filter(Boolean).join("\n");
+      `Apenas o cupom ${coupon}`].filter(Boolean).join("\n");
   }
   function waLink(text){ return `https://wa.me/?text=${encodeURIComponent(text)}`; }
 
@@ -519,10 +602,27 @@ Kit Refis Desodorante Spray Corporal Kaiak Masculino 2 un de 100 ml;89,80;44,90;
   document.getElementById("couponShown").textContent=COUPON_DEFAULT;
 
   document.getElementById("run").addEventListener("click",generate);
-  document.getElementById("loadExample").addEventListener("click",()=>{
-    document.getElementById("input").value=EXAMPLE_CSV; setStatus("Exemplo FAKE carregado (teste). Não são dados reais."); });
-  document.getElementById("resetReal").addEventListener("click",()=>{
-    document.getElementById("input").value=REAL_CSV; setStatus("Dados reais recarregados. Verificar antes de enviar.","ok"); });
+  document.getElementById("resetReal").addEventListener("click",async()=>{
+    const btn=document.getElementById("resetReal");
+    const storeUrl=(document.getElementById("storeUrl").value||STORE_DEFAULT).trim();
+    const input=document.getElementById("input");
+    btn.disabled=true; setStatus("Tentando buscar promoções reais na Natura + internet 24h (melhor-esforço)...");
+    try{
+      const r=await scanAllReal(storeUrl);
+      if(r.ok&&r.products.length){
+        input.value=productsToCSV(r.products);
+        setStatus(`Busca OK: ${r.products.length} produto(s). last24hVerified=${r.web?.last24hVerified===true}. VERIFIQUE preço/estoque/validade/cupom no carrinho; nada inventado.`,"ok");
+        generate();
+        return;
+      }
+      // NÃO inventar; fallback para snapshot real honesto. Não afirmar tempo real nem 24h.
+      input.value=REAL_CSV;
+      setStatus(`Busca indisponível (${r.reason}); nada inventado. Restaurei snapshot REAL. NÃO é tempo real nem verificado 24h; verifique antes.`,"err");
+    }catch(e){
+      input.value=REAL_CSV;
+      setStatus("Busca falhou ("+e.message+"); nada inventado. Restaurei snapshot REAL. NÃO é tempo real nem verificado 24h.","err");
+    }finally{ btn.disabled=false; }
+  });
   document.getElementById("clear").addEventListener("click",()=>{
     document.getElementById("input").value=""; document.getElementById("results").hidden=true; setStatus(""); document.getElementById("countPill").textContent="—"; });
   document.getElementById("file").addEventListener("change",async(e)=>{
@@ -544,3 +644,4 @@ Kit Refis Desodorante Spray Corporal Kaiak Masculino 2 un de 100 ml;89,80;44,90;
   </script>
 </body>
 </html>
+
