@@ -418,7 +418,7 @@ Kit Refis Desodorante Spray Corporal Kaiak Masculino 2 un de 100 ml;89,80;44,90;
   function buildMessage(p,{coupon,storeUrl}){
     return ["🛍️ Promoção encontrada!","",
       `- Produto: ${p.produto}`,`- De: R$ ${fmtBRL(p.preco_antigo)}`,`- Por: R$ ${fmtBRL(p.preco_atual)}`,"",
-      `Use o cupom ${coupon}`,"",`Compre aqui: ${storeUrl}`, p.link?`Produto: ${p.link}`:null].filter(Boolean).join("\n");
+      `Apenas o cupom ${coupon}`, p.link?`Produto: ${p.link}`:null].filter(Boolean).join("\n");
   }
   function waLink(text){ return `https://wa.me/?text=${encodeURIComponent(text)}`; }
 
