@@ -732,8 +732,21 @@ Deo Colônia Feminino Kaiak Vital 100 ml;189,90;94,95;https://www.natura.com.br/
   });
   document.getElementById("loadCatalog").addEventListener("click",async()=>{
     const btn=document.getElementById("loadCatalog"); const input=document.getElementById("input");
-    btn.disabled=true; setStatus("Carregando catálogo mais recente (BR Catálogos Ciclo 19/2026; fonte não oficial; melhor-esforço)...");
+    btn.disabled=true; setStatus("Carregando catálogo mais recente (arquivo gerado + BR Catálogos Ciclo 19/2026; fonte não oficial; melhor-esforço)...");
     try{
+      // 1) arquivo gerado e hospedado junto ao site (sem CORS externo)
+      try{
+        const local=await fetch("natura-ciclo-19-2026.csv",{cache:"no-store"});
+        if(local.ok){
+          const products=readInput(await local.text());
+          if(products.length){
+            input.value=productsToCSV(products);
+            setStatus(`Catálogo mais recente carregado: Ciclo 19/2026; ${products.length} produto(s) do arquivo gerado. Fonte NÃO oficial; verificar sua loja/carrinho/cupom.`,"ok");
+            generate(); btn.disabled=false; return;
+          }
+        }
+      }catch{}
+      // 2) online melhor-esforço
       const c=await scanBrcatalogosCiclo19();
       if(c.ok&&c.products.length){
         input.value=productsToCSV(c.products);
